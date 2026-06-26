@@ -233,5 +233,13 @@ def main():
         f.write(html)
     print("\nWROTE %s  (%d KB)" % (out, os.path.getsize(out) // 1024))
 
+    # Also emit deploy/index.html for static hosting (Netlify Drop / GitHub Pages / etc.)
+    deploy_dir = os.path.join(HERE, "deploy")
+    os.makedirs(deploy_dir, exist_ok=True)
+    idx = os.path.join(deploy_dir, "index.html")
+    with open(idx, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("WROTE %s  (%d KB)" % (idx, os.path.getsize(idx) // 1024))
+
 if __name__ == "__main__":
     main()
